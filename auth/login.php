@@ -680,6 +680,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         $failedAttempts,
                                         $user['id']
                                     ]);
+
+                                    // Calculate and display remaining login attempts.
+                                    $remainingAttempts = 3 - $failedAttempts;
+
+                                    $error = "Invalid username or password. You have {$remainingAttempts} attempts remaining before your account is temporarily locked.";
                                 }
                             }
 

@@ -63,8 +63,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!sessionWarningEnabled) return;
 
-    const IDLE_LIMIT = 6 * 60 * 1000;
-    const WARNING_TIME = 5 * 60 * 1000;
+    const IDLE_LIMIT = 60 * 1000;
+    const WARNING_TIME = 50 * 1000;
 
     const ACTIVITY_URL =
         '/Baug_Member_Savings_and_Loan_System/auth/session_activity.php';
@@ -208,23 +208,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Detect user activity.
-    [
-        'mousemove',
-        'mousedown',
-        'keydown',
-        'scroll',
-        'touchstart',
-        'click'
-    ].forEach(function (eventName) {
-
-        document.addEventListener(
-            eventName,
-            recordActivity,
-            { passive: true }
-        );
-
-    });
+    // Only clicking resets the inactivity timer.
+    document.addEventListener('click', recordActivity);
 
     // Continue session button.
     continueButton.addEventListener('click', async function () {

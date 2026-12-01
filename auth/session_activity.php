@@ -26,7 +26,7 @@ $now = time();
 $lastActivity = $_SESSION['last_activity'] ?? $now;
 
 // Enforce the server-side idle timeout.
-if (($now - $lastActivity) > $timeout) {
+if (($now - $lastActivity) >= $timeout) {
 
     $_SESSION = [];
 

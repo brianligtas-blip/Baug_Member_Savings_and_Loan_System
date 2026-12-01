@@ -2152,77 +2152,79 @@ summary:focus-visible {
 
 .otp-form label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
     color: #263b2e;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .otp-input {
     width: 100%;
-    height: 60px;
+    height: 56px;
     padding: 10px 15px;
-    border: 1px solid #ccd9cf;
-    border-radius: 9px;
+     border: 1px solid #d5dfd7;
+    border-radius: 7px;
     outline: none;
-    background: #fbfdfb;
+    background: #ffffff;
     color: #183d29;
-    font-size: 27px;
-    font-weight: 700;
-    letter-spacing: 12px;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: 10px;
     text-align: center;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .otp-input:focus {
     border-color: #25834a;
-    box-shadow: 0 0 0 3px rgba(37, 131, 74, 0.12);
+    box-shadow: 0 0 0 3px rgba(37, 131, 74, 0.10);
 }
 
 .otp-button {
     width: 100%;
-    min-height: 49px;
+    min-height: 47px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 22px;
-    padding: 12px 20px;
+    margin-top: 18px;
+    padding: 11px 18px;
     border: none;
-    border-radius: 9px;
+    border-radius: 7px;
     background: #176b3a;
     color: #ffffff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    text-decoration: none;
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    transition: background 0.2s;
 }
 
 .otp-button:hover {
     background: #10552d;
-    color: #ffffff;
-    transform: translateY(-1px);
+}
+
+.otp-resend-section {
+    margin-top: 20px;
+    text-align: center;
 }
 
 .otp-divider {
     height: 1px;
-    margin: 27px 0 22px;
-    background: #e8eee9;
+    margin: 20px 0;
+    background: #e8ede9;
 }
 
 .otp-resend-question {
-    margin: 0 0 8px;
-    color: #68766d;
+    margin-bottom: 5px;
+    color: #68756c;
     font-size: 13px;
 }
 
 .otp-resend-button {
-    padding: 7px 12px;
+    padding: 6px 10px;
     border: none;
     background: transparent;
     color: #176b3a;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -2237,10 +2239,10 @@ summary:focus-visible {
 }
 
 .otp-countdown {
-    margin: 8px 0 0;
-    color: #89958d;
+    margin: 7px;
+    color: #7b867e;
     font-size: 12px;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .otp-alert {
@@ -2265,16 +2267,15 @@ summary:focus-visible {
 }
 
 .otp-field-error {
-    margin: 9px 0 0;
+    margin-top: 7px;
     color: #c0392b;
     font-size: 12px;
-    line-height: 1.5;
 }
 
 .otp-back-link {
     display: inline-block;
-    margin-top: 25px;
-    color: #64736a;
+    margin-top:18px;
+    color: #52675a;
     font-size: 13px;
     text-decoration: none;
 }

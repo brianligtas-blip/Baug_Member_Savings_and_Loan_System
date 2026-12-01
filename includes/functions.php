@@ -7,7 +7,10 @@
 */
 
 // Configure session security before starting the session.
-if (session_status() === PHP_SESSION_NONE) {
+if (
+    PHP_SAPI !== 'cli' &&
+    session_status() === PHP_SESSION_NONE
+) {
 
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
@@ -54,7 +57,7 @@ function security_settings() {
 
         'otp_minutes' => 5,
 
-        'idle_minutes' => 6,
+        'idle_minutes' => 1,
 
         'ip_threshold' => 13,
         'ip_window_minutes' => 10
@@ -151,8 +154,6 @@ function require_login(): void
         header('Location: ../auth/login.php?timeout=1');
         exit;
     }
-
-    $_SESSION['last_activity'] = $now;
 }
 /*
 |--------------------------------------------------------------------------
