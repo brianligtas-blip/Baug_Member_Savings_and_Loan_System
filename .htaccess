@@ -1,1 +1,11 @@
 DirectoryIndex home.php
+
+# Disable directory listing
+Options -Indexes
+
+# Block direct web access to internal folders
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(config|includes|scripts|tests)(/|$) - [R=404,L]
+</IfModule>
