@@ -251,7 +251,7 @@ require __DIR__ . '/../includes/header.php';
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="../js/chart.umd.min.js" defer></script>
 <script src="../js/security_dashboard.js" defer></script>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
