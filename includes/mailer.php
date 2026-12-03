@@ -5,13 +5,44 @@ use PHPMailer\PHPMailer\Exception;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-$mailConfig = require __DIR__ . '/../config/mail.php';
+
+// Load private configuration outside htdocs.
+$privateConfigPath = dirname(__DIR__, 3)
+    . DIRECTORY_SEPARATOR
+    . 'baug_private'
+    . DIRECTORY_SEPARATOR
+    . 'config.php';
+
+if (!is_file($privateConfigPath)) {
+    error_log('BAUG private configuration file not found.');
+    $mailConfig = [];
+} else {
+    $privateConfig = require $privateConfigPath;
+    $mailConfig = $privateConfig['mail'] ?? [];
+}
+
 
 function send_email($recipient, $recipientName, $subject, $message)
 {
-    global $mailConfig;
+        global $mailConfig;
 
-    $mail = new PHPMailer(true);
+        $requiredConfig = [
+            'host',
+            'username',
+            'password',
+            'port',
+            'from_email',
+            'from_name'
+        ];
+
+        foreach ($requiredConfig as $key) {
+            if (empty($mailConfig[$key])) {
+                error_log('BAUG mail configuration is incomplete.');
+                return false;
+            }
+        }
+
+        $mail = new PHPMailer(true);
 
     try {
         // Gmail SMTP settings

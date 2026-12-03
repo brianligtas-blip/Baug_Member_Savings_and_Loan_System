@@ -22,7 +22,7 @@ require 'includes/header.php';
     <section class="home-content">
 
         <div class="home-welcome">
-            <h2>Build a strong financial future with community that values savings, support its member and grows through cooperation.</h2>
+            <h2>Building Brighter Futures Through Savings, Trust, and Cooperation.</h2>
             
             <div class="home-actions">
                 <a href="auth/login.php" class="home-login-btn">

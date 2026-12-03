@@ -13,7 +13,16 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $settings = security_settings();
-$recaptchaConfig = require __DIR__ . '/../config/recaptcha.php';
+// Load reCAPTCHA settings from private configuration.
+$privateConfigPath = dirname(__DIR__, 3)
+    . DIRECTORY_SEPARATOR
+    . 'baug_private'
+    . DIRECTORY_SEPARATOR
+    . 'config.php';
+
+$privateConfig = require $privateConfigPath;
+
+$recaptchaConfig = $privateConfig['recaptcha'];
 $recaptchaSiteKey = $recaptchaConfig['site_key'];
 $recaptchaSecretKey = $recaptchaConfig['secret_key'];
 

@@ -3,10 +3,29 @@
 // Set PHP timezone to Philippine time.
 date_default_timezone_set('Asia/Manila');
 
-$host = "localhost";
-$dbname = "baug_member_system";
-$username = "root";
-$password = "";
+// Load private configuration outside htdocs.
+$privateConfigPath = dirname(__DIR__, 3)
+    . DIRECTORY_SEPARATOR
+    . 'baug_private'
+    . DIRECTORY_SEPARATOR
+    . 'config.php';
+
+if (!is_file($privateConfigPath)) {
+    error_log('BAUG private configuration file not found.');
+
+    http_response_code(500);
+
+    exit('The system is temporarily unavailable. Please try again later.');
+}
+
+$config = require $privateConfigPath;
+
+$dbConfig = $config['database'] ?? [];
+
+$host = $dbConfig['host'];
+$dbname = $dbConfig['dbname'];
+$username = $dbConfig['username'];
+$password = $dbConfig['password'];
 
 try {
 

@@ -2,6 +2,7 @@
 /vendor/
 
 # Private configuration
+/config.php
 /config/mail.php
 /config/recaptcha.php
 
@@ -12,6 +13,7 @@
 # Logs
 *.log
 /storage/logs/
+/error.log
 
 # Temporary testing files
 /test_email.php
