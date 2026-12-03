@@ -46,15 +46,15 @@ $logoutPageUrl = $baseUrl . 'auth/logout.php';
     <title><?= e($pageTitle) ?></title>
 
     <link rel="stylesheet"
-          href="<?= e($baseUrl) ?>assets/style.css">
+          href="<?= e($baseUrl) ?>css/style.css">
 
           <?php if ($currentPage === 'security_dashboard.php'): ?>
             <link rel="stylesheet"
-                href="<?= e($baseUrl) ?>assets/css/security_dashboard.css">
+                href="<?= e($baseUrl) ?>css/security_dashboard.css">
         <?php endif; ?>
 
     <script
-        src="<?= e($baseUrl) ?>assets/app.js"
+        src="<?= e($baseUrl) ?>js/app.js"
         defer>
     </script>
 
@@ -69,7 +69,7 @@ $logoutPageUrl = $baseUrl . 'auth/logout.php';
        class="brand">
 
         <img
-            src="<?= e($baseUrl) ?>assets/baug_logo.png"
+            src="<?= e($baseUrl) ?>images/baug_logo.png"
             alt="Baug Cooperative Logo"
         >
 

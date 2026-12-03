@@ -2551,7 +2551,7 @@ summary:focus-visible {
             rgba(4, 65, 39, 0.72) 50%,
             rgba(4, 50, 32, 0.38) 100%
         ),
-        url("images/baug_building.png");
+        url("../images/baug_building.png");
 
     background-size: cover;
     background-position: center 48%;
